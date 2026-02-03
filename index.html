@@ -1,34 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Piegādes izmaksu kalkulators</h1>
-    <input type="number" id="kilo">
+    <input type="text" id="place" placeholder="Galamērķis" />
+    <input type="number" id="kilo" placeholder="kilogrami" />
     <select id="piegade">
-    <option id="EU">EU</option>
-    <option id="UK">UK</option>
-    <option id="US">US</option>
-    <option id="CN">CN</option>
+      <option id="EU">EU</option>
+      <option id="UK">UK</option>
+      <option id="US">US</option>
+      <option id="CN">CN</option>
     </select>
 
     <button type="submit" id="submit">Submit</button>
     <ul id="output"></ul>
 
     <script>
+      const place = document.getElementById("place");
+      const kilograms = document.getElementById("kilo");
+      const piegade = document.getElementById("piegade");
+      const submitBtn = document.getElementById("submit");
+      const output = document.getElementById("output");
 
-        const kilograms = document.getElementById("kilo");
-        const piegade = document.getElementById("piegade");
-        const submitBtn = document.getElementById("submit");
-        const output = document.getElementById("output");
+      const rates = {
+        EU: { standard: 5, express: 10 },
+        UK: { standard: 6, express: 12 },
+        US: { standard: 7, express: 14 },
+        CN: { standard: 8, express: 16 },
+      };
 
-        submitBtn.addEventListener("click", handleClick);
-
-
-
+      submitBtn.addEventListener("click", handleClick);
     </script>
-</body>
+  </body>
 </html>
